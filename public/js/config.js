@@ -7,7 +7,7 @@ window.BODA_CONFIG = {
 
   // Número de cuenta para el detalle. Mientras esté vacío se muestra «Muy pronto…».
   // Ejemplo: iban: "ES12 3456 7890 1234 5678 9012",
-  iban: "",
+  iban: "ES63 2080 1098 0730 4014 6115",
   // Opcional: nombre de los titulares que aparece bajo el número.
   titular: "",
 

@@ -483,6 +483,35 @@
     ibanEl.style.cursor = "pointer";
   })();
 
+  /* ───────── menú superior ───────── */
+  (function () {
+    var nav = $("#menu"), btn = $("#menuBtn");
+    if (!nav || !btn) return;
+    function setOpen(open) {
+      nav.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    $$(".menu-list a", nav).forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        setOpen(false);
+        var dest = document.getElementById(a.getAttribute("href").slice(1));
+        if (!dest || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // desplazamiento suave sin añadir #seccion a la dirección (así, al recargar, todo empieza por el libro como siempre)
+        e.preventDefault();
+        dest.scrollIntoView({ block: "start" });
+        var h = $("h2", dest);
+        if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); btn.focus(); }
+    });
+  })();
+
   /* ───────── formulario de asistencia ───────── */
   var dlg = $("#rsvp");
   var form = $("#rsvpForm");

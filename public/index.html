@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Pinyon+Script&amp;display=swap">
 <link rel="preload" as="font" href="fonts/pagella.woff?v=b855d5ac" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=52a7248a">
+<link rel="stylesheet" href="css/estilos.css?v=d3863865">
 <link rel="preload" as="image" href="img/fondo.webp?v=420ee86a" type="image/webp">
 </head>
 <body>
@@ -74,6 +74,10 @@
     <g id="icoCubiertos" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 3v5.5a2.5 2.5 0 0 0 5 0V3M8.5 3v18"/>
       <path d="M17.5 21V3c-2.2 1.2-3.4 4-3.4 7.4V13h3.4"/>
+    </g>
+    <g id="icoCamara" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 9a2 2 0 0 1 2-2h2.3l1.6-2.3h5.2L16.2 7h2.3a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>
+      <circle cx="12" cy="13" r="3.6"/>
     </g>
   </defs>
 </svg>
@@ -177,6 +181,22 @@
 <!-- ═══════════════ PÁGINA PRINCIPAL ═══════════════ -->
 <main id="main">
 
+  <!-- Menú superior: salta a cada parte de la página -->
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuList">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      <span>Menú</span>
+    </button>
+    <ul class="menu-list" id="menuList">
+      <li><a href="#donde">Dónde y cuándo</a></li>
+      <li><a href="#confirmar">Confirmar</a></li>
+      <li><a href="#precuela">La precuela</a></li>
+      <li><a href="#vestimenta">Dress code</a></li>
+      <li><a href="#detalle">Un detalle</a></li>
+      <li><a href="#fotos">Fotos</a></li>
+    </ul>
+  </nav>
+
   <header class="hero">
     <div class="wrap">
       <div class="once rv"><svg class="erase" viewBox="0 0 6561 1621" role="img" aria-label="Érase una vez…" focusable="false">
@@ -268,7 +288,7 @@
         </article>
       </div>
 
-      <!-- EDITAR: cuando tengáis cerrados los puntos exactos del autobús, cambiad estos textos -->
+      <!-- EDITAR: horarios y paradas del autobús -->
       <div class="bus">
         <div class="bus-head">
           <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icoBus"/></svg>
@@ -278,14 +298,19 @@
           <div class="bus-row">
             <span class="label">Ida</span>
             <span class="hrs">Sobre las 14:30 h</span>
-            <p>Salida desde las inmediaciones de Gran Plaza.</p>
-            <span class="tbc">Punto exacto por confirmar</span>
+            <p>Punto de recogida:</p>
+            <ul class="bus-stops">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icoPin"/></svg><span><b>Gran Plaza</b> (entre la Av.&nbsp;de la Cruz del&nbsp;Campo y la Av.&nbsp;Eduardo&nbsp;Dato)</span></li>
+            </ul>
           </div>
           <div class="bus-row">
             <span class="label">Vuelta</span>
             <span class="hrs">23:30 h y 00:30 h</span>
-            <p>Desde Hacienda Tierra Blanca hasta Gran Plaza / Nervión.</p>
-            <span class="tbc">Parada exacta por confirmar</span>
+            <p>Desde Hacienda Tierra Blanca hasta:</p>
+            <ul class="bus-stops">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icoPin"/></svg><span><b>Paseo Colón</b> (cerca de la Puerta de&nbsp;Jerez)</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icoPin"/></svg><span><b>Gran Plaza</b> (entre la Av.&nbsp;de la Cruz del&nbsp;Campo y la Av.&nbsp;Eduardo&nbsp;Dato)</span></li>
+            </ul>
           </div>
         </div>
         <p class="bus-note">Si necesitas plaza, indícalo al confirmar tu asistencia.</p>
@@ -418,6 +443,23 @@
     </div>
   </section>
 
+  <!-- ─────────── Fotos de la boda ─────────── -->
+  <!-- EDITAR: enlace al álbum compartido de Google Fotos -->
+  <section class="chapter" id="fotos" aria-labelledby="t-fotos">
+    <div class="wrap">
+      <div class="ch-head">
+        <span class="sep" aria-hidden="true"></span>
+        <h2 class="ch-title" id="t-fotos">Comparte tus <em>fotos</em></h2>
+      </div>
+      <div class="album">
+        <p>Si hacéis fotos durante la boda, nos encantará verlas. Subidlas a nuestro álbum compartido de Google Fotos y así guardaremos este día entre todos.</p>
+        <a class="btn-ink" href="https://photos.app.goo.gl/LTXvC5B5Ju18Xy2R9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icoCamara"/></svg>Subir fotos
+        </a>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-foot">
     <div class="wrap">
       <svg class="logo" viewBox="15 22 1562 609" role="img" aria-label="Julia y Arturo"><use href="#logoArt"/></svg>
@@ -510,6 +552,6 @@
 
 <script src="js/config.js"></script>
 <script src="js/geo.js?v=1fb20512"></script>
-<script src="js/app.js?v=0a677786"></script>
+<script src="js/app.js?v=d11b1348"></script>
 </body>
 </html>
